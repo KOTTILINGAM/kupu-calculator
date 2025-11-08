@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KUPU CALCULATOR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">KUPU CALCULATOR</h1>
+    
+    <div class="theme-selector">
+      <label>🎨 Choose Theme:</label>
+      <button class="theme-btn active" data-theme="gold">Gold</button>
+      <button class="theme-btn" data-theme="cat">🐱 Cat</button>
+      <button class="theme-btn" data-theme="flower">🌸 Flower</button>
+      <button class="theme-btn" data-theme="bride">💍 Bride</button>
+    </div>
+    
+    <div class="calculator" role="application" aria-label="Calculator">
+      <div class="display" id="display" aria-live="polite">
+        <div id="history" class="history"></div>
+        <div id="current" class="current">0</div>
+      </div>
+
+      <div class="keys">
+        <button class="btn btn-accent" data-action="clear">C</button>
+        <button class="btn" data-action="op" data-value="/">÷</button>
+        <button class="btn" data-action="op" data-value="*">×</button>
+        <button class="btn" data-action="op" data-value="-">−</button>
+
+        <button class="btn" data-value="7">7</button>
+        <button class="btn" data-value="8">8</button>
+        <button class="btn" data-value="9">9</button>
+        <button class="btn" data-action="op" data-value="+">+</button>
+
+        <button class="btn" data-value="4">4</button>
+        <button class="btn" data-value="5">5</button>
+        <button class="btn" data-value="6">6</button>
+        <button class="btn btn-equal" data-action="equals" rowspan="2">=</button>
+
+        <button class="btn" data-value="1">1</button>
+        <button class="btn" data-value="2">2</button>
+        <button class="btn" data-value="3">3</button>
+
+        <button class="btn btn-zero" data-value="0">0</button>
+        <button class="btn" data-value=".">.</button>
+      </div>
+    </div>
+
+    <footer class="credits">
+      Built with HTML, CSS & JavaScript — responsive and accessible.
+    </footer>
+    
+    <div class="button-group">
+      <button class="game-btn" id="gameToggle">🚗 Mind Relax Car Game</button>
+      <button class="game-btn" id="aiToggle">🤖 KUPU AI Assistant</button>
+      <button class="game-btn" id="heartToggle">❤️ Heart Animation</button>
+    </div>
+    
+    <div class="game-modal" id="gameModal">
+      <div class="game-container">
+        <button class="close-game" id="closeGame">&times;</button>
+        <h2>Relaxing Car Game</h2>
+        <p class="game-instruction">Drive your car and collect stars to relax</p>
+        
+        <div class="game-board" id="gameBoard">
+          <div class="car" id="car">🚗</div>
+          <div class="star" id="star">⭐</div>
+        </div>
+        
+        <div class="game-stats">
+          <p>Score: <span id="score">0</span></p>
+          <p id="gameStatus">Use WASD or Arrow Keys (↑↓←→) to move</p>
+          <button class="btn btn-accent" id="startGame">Start Game</button>
+          <button class="btn" id="stopGame">Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-modal" id="aiModal">
+      <div class="game-container ai-container">
+        <button class="close-game" id="closeAI">&times;</button>
+        <h2>🤖 KUPU AI Assistant</h2>
+        <p class="game-instruction">Ask any math question - reply in English & Tamil</p>
+        
+        <div class="language-selector">
+          <button class="lang-btn active" data-lang="both">Both</button>
+          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="ta">Tamil</button>
+        </div>
+        
+        <div class="chat-box" id="chatBox">
+          <div class="chat-message ai-message">
+            <p>👋 Hello! I'm KUPU AI. Ask me any math question and I'll help you! 🧮</p>
+            <p style="font-size:0.9rem;margin-top:8px">💬 வணக்கம்! நான் KUPU AI. எந்த கணித கேள்வியையும் கேளுங்கள்!</p>
+          </div>
+        </div>
+        
+        <div class="ai-input-group">
+          <input type="text" id="aiQuestion" placeholder="Ask me a math question..." class="ai-input">
+          <button class="btn btn-accent" id="aiSend">Send</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="hearts-container" class="hearts-container"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
